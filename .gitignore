@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env
+.env*.local
+data/bookings.json
+.taste-skill
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.pages-build-hold
+.claude/settings.local.json

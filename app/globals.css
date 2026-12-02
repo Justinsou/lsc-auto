@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy-950: #050d1a;
+  --color-navy-900: #07111f;
+  --color-navy-800: #0a1a33;
+  --color-navy-700: #10284d;
+  --color-navy-600: #1d4b9c;
+  --color-ice: #9dbbf2;
+  --color-ice-soft: #dbe6fb;
+  --color-mist: #f2f5fa;
+  --color-line: #dfe5ee;
+  --color-ok: #1f8a57;
+  --color-warn: #c47a12;
+  --color-bad: #b23a2c;
+
+  --font-display: 'Amulya', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Synonym', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background: var(--color-navy-900);
+  }
+  body {
+    @apply bg-white font-sans text-navy-800;
+  }
+  ::selection {
+    background: var(--color-ice);
+    color: var(--color-navy-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  [data-theme='light'] :focus-visible {
+    outline-color: var(--color-navy-600);
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12;
+  }
+  .h-display {
+    @apply font-display font-bold tracking-[-0.03em];
+  }
+  /* Ligne d'accent des titres : Amulya Bold italique */
+  .serif-accent {
+    @apply font-display font-bold italic tracking-[-0.03em];
+  }
+
+  /* Boutons : avancent au survol, s'enfoncent au clic */
+  .btn {
+    @apply relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-full px-6 whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] transition-[transform,background-color,color,box-shadow] duration-300 ease-out-expo select-none;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 80ms;
+  }
+  .btn-light {
+    @apply bg-white text-navy-900 hover:bg-ice-soft;
+  }
+  .btn-dark {
+    @apply bg-navy-800 text-white hover:bg-navy-700;
+  }
+  .btn-ghost-light {
+    @apply text-white ring-1 ring-white/30 ring-inset hover:bg-white/10 hover:ring-white/60;
+  }
+  .btn-ghost-dark {
+    @apply text-navy-800 ring-1 ring-navy-800/20 ring-inset hover:bg-navy-800/5 hover:ring-navy-800/50;
+  }
+
+  /* Lien souligné qui se trace au survol */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-out-expo);
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .field {
+    @apply block w-full rounded-xl border border-line bg-white px-4 py-3.5 text-[15px] text-navy-900 transition-[border-color,box-shadow] outline-none placeholder:text-navy-800/35;
+  }
+  .field:focus {
+    @apply border-navy-600 shadow-[0_0_0_4px_rgba(29,75,156,0.12)];
+  }
+  .field[aria-invalid='true'] {
+    @apply border-bad;
+  }
+}
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
